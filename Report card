@@ -1,0 +1,64 @@
+#include <iostream>
+#include <iomanip>
+using namespace std;
+
+char grade(float percentage) {
+  if (percentage >= 90) {
+    return 'A';
+  } else if (percentage >= 80) {
+    return 'B';
+  } else if (percentage >= 70) {
+    return 'C';
+  } else if (percentage >= 60) {
+    return 'D';
+  } else {
+    return 'F';
+  }
+}
+
+int main() {
+  int numofstudents;
+  cout << "Enter the number of students: ";
+  cin >> numofstudents;
+  int numofsubjects;
+  cout << "Enter the number of subjects: ";
+  cin >> numofsubjects;
+  int marks[numofstudents][numofsubjects];
+  int rollno[numofstudents];
+  int totalmarks[numofstudents];
+  float percentage[numofstudents];
+  string name[numofstudents];
+  char finalgrade[numofstudents];
+
+  for (int i = 0; i < numofstudents; i++) {
+    cout << "Enter details for student: " << i + 1 << endl;
+    cout << "Enter name : ";
+    cin >> name[i];
+    cout << "Enter roll no: ";
+    cin >> rollno[i];
+
+    totalmarks[i] = 0;
+    cout << "Enter marks for " << numofsubjects << " subjects" << endl;
+    for (int j = 0; j < numofsubjects; j++) {
+      cout << "Enter marks for subject: " << j + 1 << endl;
+      cin >> marks[i][j];
+      totalmarks[i] += marks[i][j];
+    }
+    percentage[i] = ((float)totalmarks[i] / numofsubjects);
+    finalgrade[i] = grade(percentage[i]);
+  }
+
+  // Output
+  cout << "\n\n";
+  cout << "--------------------------REPORT CARD--------------------------------" << endl;
+  cout << left << setw(20) << "Name" << setw(10) << "Roll No" << setw(15) << "Total Marks" 
+       << setw(15) << "Percentage" << setw(10) << "Grade" << endl;
+
+  for (int i = 0; i < numofstudents; i++) {
+    cout << left << setw(20) << name[i] << setw(10) << rollno[i] << setw(15) << totalmarks[i]
+         << setw(15) << percentage[i] << setw(10) << finalgrade[i] << endl;
+  }
+
+  cout << "----------------x-x-x-x-x-x-x-x-x-x-x-x-x-----------------------------" << endl;
+  return 0;
+}
